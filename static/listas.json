@@ -1,0 +1,15 @@
+[
+    {
+        "id": 1,
+        "nome": "Atacadão",
+        "data": "05/10/2025 16:45",
+        "itens": [
+            {
+                "nome": "arroz",
+                "quantidade": 1,
+                "preco_unitario": 25
+            }
+        ],
+        "total": 25
+    }
+]

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Nova Lista</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>📝 Nova Lista de Compras</h1>
+
+<div class="container">
+    <input type="text" id="nome-lista" placeholder="Nome da Lista">
+
+    <div id="form-item">
+        <input type="text" id="item-nome" placeholder="Nome do Item">
+        <input type="number" id="item-quantidade" placeholder="Quantidade" value="1" min="1">
+        <input type="number" id="item-preco" placeholder="Preço Unitário" step="0.01" min="0">
+        <button onclick="adicionarItem()">Adicionar</button>
+    </div>
+
+    <table id="tabela-itens"></table>
+
+    <h3>Total: R$ <span id="total">0.00</span></h3>
+
+    <button onclick="finalizarLista()">✅ Finalizar e Salvar</button>
+    <button onclick="voltarInicio()">🔙 Voltar</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+function voltarInicio(){
+    location.href = '/';
+}
+</script>
+</body>
+</html>

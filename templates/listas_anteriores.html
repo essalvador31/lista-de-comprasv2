@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Listas Anteriores</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>📜 Listas Anteriores</h1>
+
+<div class="container">
+    <table id="tabela-listas"></table>
+
+    <h3>Itens da Lista</h3>
+    <table id="tabela-itens"></table>
+
+    <button onclick="voltarInicio()">🔙 Voltar</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+function voltarInicio(){
+    location.href = '/';
+}
+
+// --- Listas Anteriores ---
+fetch('/listas')
+.then(r=>r.json())
+.then(data=>{
+    const tabela = document.getElementById('tabela-listas');
+    tabela.innerHTML = '<tr><th>Nome</th><th>Data</th><th>Total</th><th>Ações</th></tr>';
+    const tabelaItens = document.getElementById('tabela-itens');
+
+    data.forEach(l=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${l.nome}</td><td>${l.data}</td><td>R$ ${l.total.toFixed(2)}</td>
+        <td><button onclick='mostrarDetalhes(${l.id})'>Ver Itens</button></td>`;
+        tabela.appendChild(tr);
+    });
+
+    window.mostrarDetalhes = function(listaId){
+        tabelaItens.innerHTML = '<tr><th>Item</th><th>Qtd</th><th>Preço Unit.</th><th>Subtotal</th></tr>';
+        const lista = data.find(l=>l.id===listaId);
+        lista.itens.forEach(i=>{
+            const tr = document.createElement('tr');
+            const subtotal = i.quantidade*i.preco_unitario;
+            tr.innerHTML = `<td>${i.nome}</td><td>${i.quantidade}</td><td>R$ ${i.preco_unitario.toFixed(2)}</td><td>R$ ${subtotal.toFixed(2)}</td>`;
+            tabelaItens.appendChild(tr);
+        });
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listo 🛒</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Logo centralizado -->
+        <div class="logo-container">
+            <img src="logo.png" alt="Listo Logo" class="logo">
+        </div>
+
+        <!-- Login -->
+        <div id="login" class="tela">
+            <h2>Login</h2>
+            <input type="text" id="login-nome" placeholder="Nome...">
+            <input type="password" id="login-senha" placeholder="Senha...">
+            <button onclick="fazerLogin()">Entrar</button>
+            <p>Não tem conta? <a href="#" onclick="mostrarRegistro()">Cadastre-se</a></p>
+        </div>
+
+        <!-- Registro -->
+        <div id="registro" class="tela hidden">
+            <h2>Registro</h2>
+            <input type="text" id="registro-nome" placeholder="Nome...">
+            <input type="password" id="registro-senha" placeholder="Senha...">
+            <button onclick="fazerRegistro()">Cadastrar</button>
+            <p>Já tem conta? <a href="#" onclick="mostrarLogin()">Login</a></p>
+        </div>
+
+        <!-- Tela inicial -->
+        <div id="tela-inicial" class="tela hidden">
+            <div class="top-bar">
+                <h2>Bem-vindo(a), <span id="usuario-nome"></span>!</h2>
+                <button onclick="logout()">Sair</button>
+            </div>
+            <div class="botoes-centrais">
+                <button onclick="mostrarTela('nova-lista')">📝 Nova Lista</button>
+                <button onclick="carregarListasHistorico(); mostrarTela('listas-anteriores')">📜 Listas Anteriores</button>
+            </div>
+        </div>
+
+        <!-- Nova lista -->
+        <div id="nova-lista" class="tela hidden">
+            <h2>Nova Lista</h2>
+            <input type="text" id="nome-lista" placeholder="Nome da lista...">
+
+            <div class="input-group">
+                <input type="text" id="item-nome" placeholder="Item">
+                <input type="number" id="item-quantidade" value="1" min="1" placeholder="Qtd">
+                <input type="number" id="item-preco" placeholder="Preço unitário (R$)" step="0.01" min="0">
+                <button onclick="adicionarItem()">Adicionar</button>
+            </div>
+
+            <table id="tabela-itens">
+                <tr><th>Item</th><th>Qtd</th><th>Preço Unit.</th><th>Subtotal</th><th>Ações</th></tr>
+            </table>
+
+            <h3>Total: R$ <span id="total">0.00</span></h3>
+            <div class="botoes-centrais">
+                <button onclick="finalizarLista()">Salvar Lista</button>
+                <button onclick="mostrarTela('tela-inicial')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- Listas anteriores -->
+        <div id="listas-anteriores" class="tela hidden">
+            <h2>Listas Anteriores</h2>
+            <table id="tabela-listas">
+                <tr><th>Nome</th><th>Data</th><th>Total</th><th>Ações</th></tr>
+            </table>
+
+            <h3>Itens da Lista Selecionada</h3>
+            <table id="tabela-itens-detalhes">
+                <tr><th>Item</th><th>Qtd</th><th>Preço Unit.</th><th>Subtotal</th></tr>
+            </table>
+
+            <div class="botoes-centrais">
+                <button onclick="mostrarTela('tela-inicial')">Voltar</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

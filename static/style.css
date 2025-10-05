@@ -1,0 +1,74 @@
+/* static/style.css - mantive seu logo. Apenas adicionei estilos adicionais e modo escuro. */
+
+/* Fonte e reset básico */
+* { box-sizing: border-box; }
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #f3f4f6, #d9fdd3);
+  margin: 0;
+  color: #111827;
+}
+
+/* Container principal */
+.container {
+  max-width: 920px;
+  margin: 28px auto;
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(15,23,42,0.08);
+}
+
+/* Logo */
+.logo-container { text-align: center; margin-bottom: 14px; }
+.logo { width: 160px; height: auto; }
+
+/* Telas */
+.tela { padding: 8px 6px; }
+.hidden { display: none; }
+
+/* Inputs e botões */
+input[type="text"], input[type="number"], select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  width: 100%;
+  margin-right: 8px;
+}
+.input-group { display:flex; gap:8px; margin: 12px 0; align-items:center; flex-wrap:wrap; }
+
+button {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { opacity: 0.95; transform: translateY(-1px); }
+button.remover { background: #ef4444; padding:6px 8px; border-radius:8px; }
+
+/* Tabelas */
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { padding: 10px; border-bottom: 1px solid #eef2f6; text-align:left; }
+th { background: #f8fafc; font-weight:600; }
+
+/* Botoes centrais */
+.botoes-centrais { display:flex; gap:12px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+
+/* Resumo total */
+h3 { margin-top: 12px; }
+h3 span { font-weight: 700; color:#065f46; }
+
+/* Listas anteriores - detalhes */
+#tabela-itens-detalhes { margin-top: 12px; }
+
+/* Theme: dark */
+.dark body, .dark .container { background: linear-gradient(135deg,#0b1220,#071126); color: #e6eef8; }
+.dark .container { background: rgba(6,8,17,0.6); border: 1px solid rgba(255,255,255,0.04); }
+.dark input[type="text"], .dark input[type="number"], .dark select {
+  background: rgba(255,255,255,0.03); color: #e6eef8; border: 1px solid rgba(255,255,255,0.06);
+}
+.dark th { background: rgba(255,255,255,0.02); }
+.dark button { background: #059669; }
